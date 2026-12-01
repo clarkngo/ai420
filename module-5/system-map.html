@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI 420 system map: how the four AICs fit together in one Term Project. Step through three runs of the Campus Event Promoter example and see which AIC each step comes from.">
+<title>System Map: How the Four AICs Fit Together</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+.map-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,340px); gap:16px; align-items:start; }
+.map-layout > div { min-width:0; }
+@media (max-width:900px){ .map-layout { grid-template-columns:minmax(0,1fr); } }
+.map-scroll { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface2); }
+.map-scroll svg { display:block; width:100%; min-width:640px; height:auto; }
+.flows { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px; }
+.flows button { font:inherit; font-size:.84rem; font-weight:700; padding:7px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; }
+.flows button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+
+/* the map */
+.nd rect { fill:var(--surface); stroke:var(--border); stroke-width:1.5; transition:opacity .25s, stroke-width .2s; }
+.nd text { fill:var(--text); font:700 14px "Open Sans",system-ui,sans-serif; }
+.nd text.sub { fill:var(--muted); font-weight:600; font-size:12px; }
+.nd .chip { font-size:10.5px; font-weight:800; letter-spacing:.05em; }
+.nd.a1 rect { stroke:var(--blue); } .nd.a1 .chip { fill:var(--blue); }
+.nd.a2 rect { stroke:var(--violet); } .nd.a2 .chip { fill:var(--violet); }
+.nd.a3 rect { stroke:var(--amber); } .nd.a3 .chip { fill:var(--amber); }
+.nd.a4 rect { stroke:var(--rose); } .nd.a4 .chip { fill:var(--rose); }
+.nd.a0 rect { stroke:var(--muted); stroke-dasharray:5 4; }
+.nd, .ed { transition:opacity .25s; }
+.dim { opacity:.28; }
+.nd.on rect { stroke-width:3.5; }
+.nd.bad rect { stroke:var(--bad); fill:var(--bad-bg); }
+.ed path { fill:none; stroke:var(--muted); stroke-width:2; }
+.ed.on path { stroke-width:3.5; stroke-dasharray:9 7; animation:flow .9s linear infinite; }
+.ed.on.rev path { animation-direction:reverse; }
+.ed.on.c1 path { stroke:var(--blue); } .ed.on.c2 path { stroke:var(--violet); } .ed.on.c3 path { stroke:var(--amber); } .ed.on.c4 path { stroke:var(--rose); }
+.ed.on.bad path { stroke:var(--bad); }
+.mk.c1 path { fill:var(--blue); } .mk.c2 path { fill:var(--violet); } .mk.c3 path { fill:var(--amber); } .mk.c4 path { fill:var(--rose); } .mk.bad path { fill:var(--bad); }
+@keyframes flow { to { stroke-dashoffset:-32; } }
+@media (prefers-reduced-motion:reduce){ .ed.on path { animation:none; stroke-dasharray:none; } }
+.badge circle { fill:var(--accent); } .badge text { fill:var(--on-accent); font:800 12px "Open Sans",system-ui,sans-serif; }
+
+/* the walkthrough */
+.wt { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow); }
+.wt h3 { margin:0 0 2px; font-size:1rem; }
+.wt ol { list-style:none; margin:10px 0 0; padding:0; }
+.wt li + li { margin-top:4px; }
+.wt li > button { width:100%; text-align:left; font:inherit; font-size:.86rem; font-weight:700; color:var(--text); background:none; border:1px solid transparent; border-radius:8px; padding:6px 8px; cursor:pointer; display:flex; gap:8px; }
+.wt li > button .n { flex:none; width:26px; color:var(--accent2); }
+.wt li > button[aria-current="step"] { background:var(--accent-light); border-color:var(--accent); }
+.wt .detail { display:none; font-size:.84rem; margin:4px 0 8px 36px; }
+.wt li.cur .detail, .wt.all .detail { display:block; }
+.wt .detail p { margin:0 0 6px; }
+.wt .where { font-size:.78rem; color:var(--muted); }
+.wt-nav { display:flex; gap:8px; margin-top:12px; align-items:center; }
+.wt-nav .count { margin-left:auto; font-size:.78rem; color:var(--muted); }
+.keys { margin-top:12px; border-top:1px solid var(--border); padding-top:10px; font-size:.82rem; }
+.keys summary { cursor:pointer; font-weight:700; color:var(--accent2); }
+.keys dl { display:grid; grid-template-columns:auto 1fr; gap:5px 12px; margin:6px 0 0; align-items:center; }
+.keys dt { white-space:nowrap; } .keys dd { margin:0; }
+kbd { font:700 .74rem "JetBrains Mono",ui-monospace,monospace; background:var(--surface2); color:var(--text); border:1px solid var(--border); border-bottom-width:2px; border-radius:5px; padding:1px 6px; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.8rem; margin-top:10px; }
+.legend span::before { content:""; display:inline-block; width:18px; height:4px; border-radius:2px; vertical-align:3px; margin-right:6px; background:currentColor; }
+.legend .l1 { color:var(--blue); } .legend .l2 { color:var(--violet); } .legend .l3 { color:var(--amber); } .legend .l4 { color:var(--rose); } .legend .l0 { color:var(--muted); }
+.legend b { color:var(--text); font-weight:600; }
+.hos1 { background:var(--blue-bg); color:var(--blue); } .hos2 { background:var(--violet-bg); color:var(--violet); }
+.hos3 { background:var(--amber-bg); color:var(--amber); } .hos4 { background:var(--rose-bg); color:var(--rose); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../index.html"><span class="brand-icon">420</span><span><b>AI 420: Agentic AI</b><small>Course home</small></span></a>
+    <div class="top-right"><a class="pill-btn" href="../index.html">Course home</a><button class="pill-btn" id="themeToggle" type="button">🌙 Dark</button></div>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">AI 420 · Term Project · System map</div>
+    <h1>System Map: How the Four AICs Fit Together</h1>
+    <p class="lede">Each AIC teaches one piece. Your Term Project joins all four into one system. Step through 3 runs of the Campus Event Promoter example and see which piece does what, in what order, and which AIC it comes from.</p>
+    <div class="chips"><span class="chip">AIC 1–4 in one system</span><span class="chip">3 runs to step through</span><span class="chip">About 10 minutes</span></div>
+  </div>
+</section>
+<main id="main">
+
+<p class="sim-note" style="margin-top:18px">⚠ Illustrative example only. This is the made-up <a href="example-project.html">Campus Event Promoter</a> project, drawn as a scripted HTML model: no real model, MCP server or social account. Your project's boxes will have different names; the four AICs should still be there.</p>
+
+<section class="module card" id="map">
+  <div class="module-head"><div class="module-icon">🗺️</div><div><h2>Step through a request</h2><div class="module-meta"><span class="tag">Ungraded</span><span class="tag blue">All 4 AICs</span></div></div></div>
+  <p>Pick a run, then step through it with <b>Next</b>, the arrow keys or the other <a href="#keys">keyboard shortcuts</a>, or click any step. The boxes and arrows that step uses light up in the colour of its AIC. Everything the map shows is also written out in the steps, so you can follow along with the list alone.</p>
+
+  <div class="flows" role="group" aria-label="Runs" id="flows"></div>
+
+  <div class="map-layout">
+    <div>
+      <div class="map-scroll" tabindex="0" aria-label="System map of Campus Event Promoter, scrolls sideways on small screens">
+        <svg id="svg" viewBox="0 0 960 480" role="img" aria-labelledby="svgTitle svgDesc">
+          <title id="svgTitle">Campus Event Promoter system map</title>
+          <desc id="svgDesc">Eleven boxes. Top row: the scheduler, the MCP tools, memory and the evaluation. Middle row: the trigger, the coordinator, the Writer and the Reviewer. Bottom row: a person, the callbacks and the traces. The current step's boxes and arrows are highlighted; the step list next to the map describes each step in words.</desc>
+          <defs>
+            <marker id="m1" class="mk c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="m2" class="mk c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="m3" class="mk c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="m4" class="mk c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="mb" class="mk bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+          <g id="edges"></g><g id="nodes"></g><g id="badges"></g>
+        </svg>
+      </div>
+      <div class="legend" aria-hidden="true"><span class="l1"><b>AIC 1 · loop &amp; patterns</b></span><span class="l2"><b>AIC 2 · tools, MCP &amp; memory</b></span><span class="l3"><b>AIC 3 · traces &amp; self-correction</b></span><span class="l4"><b>AIC 4 · team &amp; evaluation</b></span><span class="l0"><b>No AIC: where a run starts</b></span></div>
+    </div>
+    <div class="wt" id="wt">
+      <h3 id="flowTitle"></h3>
+      <p class="small muted" id="flowLede" style="margin:0"></p>
+      <ol id="steps"></ol>
+      <div class="wt-nav">
+        <button class="btn secondary" type="button" id="prev">◂ Back</button>
+        <button class="btn" type="button" id="next">Next ▸</button>
+        <span class="count" id="count"></span>
+      </div>
+      <p style="margin:10px 0 0"><button class="btn secondary" type="button" id="all" aria-pressed="false" style="font-size:.78rem;padding:5px 10px">Show every step's details</button></p>
+      <details class="keys" id="keys">
+        <summary>Keyboard shortcuts</summary>
+        <p class="small muted" style="margin:6px 0">They work while focus is anywhere in this walkthrough: click it or Tab into it first.</p>
+        <dl>
+          <dt><kbd>→</kbd> <kbd>N</kbd> <kbd>J</kbd></dt><dd>Next step</dd>
+          <dt><kbd>←</kbd> <kbd>P</kbd> <kbd>K</kbd></dt><dd>Previous step</dd>
+          <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First or last step</dd>
+          <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Pick a run</dd>
+          <dt><kbd>D</kbd></dt><dd>Show or hide every step's details</dd>
+          <dt><kbd>?</kbd></dt><dd>Open or close this list</dd>
+        </dl>
+        <p class="small muted" style="margin:6px 0 0">On the map itself, the arrow keys scroll it sideways; use <kbd>N</kbd> and <kbd>P</kbd> there.</p>
+      </details>
+      <p class="sr-only" aria-live="polite" id="live"></p>
+    </div>
+  </div>
+  <noscript><p class="callout amber">This walkthrough needs JavaScript. The same flow is described in words on the <a href="example-project.html#demo">Campus Event Promoter demo</a>.</p></noscript>
+</section>
+
+<section class="module card" id="yours">
+  <div class="module-head"><div class="module-icon">✏️</div><div><h2>Now draw yours</h2><div class="module-meta"><span class="tag">For your proposal and architecture slide</span></div></div></div>
+  <p>Your Term Project starts from the <a href="index.html#map">process map</a> you made on Day 1. Turn it into a system map the same way:</p>
+  <ol>
+    <li><b>One box per running piece</b>: each agent, the tool server, each store, the trace file, every fixed rule and every human checkpoint.</li>
+    <li><b>Colour or label each box by its AIC.</b> If an AIC has no box, it isn't in your project yet.</li>
+    <li><b>Trace one trigger through it</b>, step by step, the way this page does. A step you can't place on the drawing is a step you haven't designed.</li>
+  </ol>
+  <p>Where each piece was built: <a href="../module-1/index.html">AIC 1, Module 1</a> · <a href="../module-2/index.html">AIC 2, Module 2</a> · <a href="../module-3/index.html">AIC 3, Module 3</a> · <a href="../module-4/index.html">AIC 4, Module 4</a>. Back to the <a href="index.html">Term Project page</a> or the <a href="example-project.html">Campus Event Promoter example</a>.</p>
+</section>
+
+</main>
+<footer class="foot">AI 420: Agentic AI · City University of Seattle, School of Technology &amp; Computing<br>Course design &amp; materials: Clark Ngo · Simulators are illustrative HTML models — no real LLM, database, or network calls. <br>© 2026 Clark Ngo · Free to reuse and adapt under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, except where noted · <a href="https://github.com/cityuseattle/ai420/blob/main/LICENSE.md">How to credit</a></footer>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeToggle');
+  try { var saved=localStorage.getItem('ai420-theme'); if(saved) root.setAttribute('data-theme',saved); } catch(e){}
+  function isDark(){ var t=root.getAttribute('data-theme'); return t ? t==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  function label(){ if(btn) btn.textContent = isDark() ? '☀️ Light' : '🌙 Dark'; }
+  label();
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',label); } catch(e){}
+  var hdr=document.querySelector('header.top');
+  function hh(){ if(hdr) root.style.setProperty('--header-h',hdr.offsetHeight+'px'); }
+  hh(); window.addEventListener('resize',hh);
+  if(btn) btn.addEventListener('click',function(){
+    var next=isDark()?'light':'dark'; root.setAttribute('data-theme',next);
+    try { localStorage.setItem('ai420-theme',next); } catch(e){}
+    label();
+  });
+})();
+</script>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg', $=function(id){ return document.getElementById(id); };
+  var W=180, H=64;
+  /* boxes: x, y, title, subtitle, AIC (0 = none) */
+  var N={"sched": [30, 40, "Scheduler", "schedule.py (a rule)", 1], "tools": [270, 40, "MCP tools", "get_event · past posts", 2], "mem": [510, 40, "Memory", "app: state · SQLite", 2], "eval": [750, 40, "Evaluation", "18 scenarios + judge", 4], "run": [30, 200, "Trigger", "python run.py", 0], "orch": [270, 200, "Coordinator", "plan + Researcher", 1], "writer": [510, 200, "Writer", "ADK agent", 4], "review": [750, 200, "Reviewer", "brand + record check", 4], "human": [30, 360, "A person", "approves or takes over", 3], "guard": [270, 360, "Callbacks", "guard · cap · checkpoint", 3], "trace": [510, 360, "Traces", "every call, saved", 3]};
+  /* arrows: path, from box, to box, where the step number sits */
+  var E={"run-orch": ["M210,232 H270", "run", "orch", 240, 218], "orch-tools": ["M360,200 V104", "orch", "tools", 346, 152], "orch-mem": ["M420,200 V152 H600 V104", "orch", "mem", 510, 152], "orch-sched": ["M290,200 V152 H120 V104", "orch", "sched", 200, 152], "orch-writer": ["M450,232 H510", "orch", "writer", 480, 218], "writer-review": ["M690,232 H750", "writer", "review", 720, 218], "eval-review": ["M840,104 V200", "eval", "review", 826, 152], "orch-guard": ["M360,264 V360", "orch", "guard", 346, 312], "guard-human": ["M270,392 H210", "guard", "human", 240, 378], "guard-trace": ["M450,392 H510", "guard", "trace", 480, 378]};
+  var AIC={"1": ["AIC 1 · loop & patterns", "../module-1/index.html"], "2": ["AIC 2 · tools, MCP & memory", "../module-2/index.html"], "3": ["AIC 3 · traces & self-correction", "../module-3/index.html"], "4": ["AIC 4 · team & evaluation", "../module-4/index.html"]};
+  /* steps: title, arrow, reversed?, AIC, text, failure? */
+  var FLOWS=[{"id": "promote", "name": "Promote one event", "lede": "One trigger for EV-204, an event for engineering students: research, draft, review and schedule, with no person needed.", "steps": [["One trigger", "run-orch", 0, 1, "<code>python run.py --event EV-204</code> starts the coordinator. It writes its plan first: research, draft, review, schedule."], ["Research over MCP", "orch-tools", 0, 2, "The Researcher calls <code>get_event(\"EV-204\")</code> and <code>search_past_posts(\"engineering students\")</code> on the MCP server."], ["Recall what worked", "orch-mem", 0, 2, "It reads long-term memory: what worked before for this audience, kept in <code>app:</code> state in a SQLite session store."], ["Hand off the brief", "orch-writer", 0, 4, "The coordinator hands the research brief to the Writer agent."], ["Draft 1 goes to review", "writer-review", 0, 4, "The Brand Reviewer, a separate agent, checks the draft against the brand rules and the event record. A writer is a poor judge of its own work."], ["Rejected, with a reason", "writer-review", 1, 1, "“$5 for guests” isn’t in the event record. The reflection loop sends the draft back with that reason.", 1], ["Draft 2 passes", "writer-review", 0, 4, "The second draft drops the price and passes. Review is capped at two rounds; past that, the run hands off to a person."], ["Check the checkpoint rule", "orch-guard", 0, 3, "No named speaker, so no pause. Only posts that name a speaker stop for a person to approve."], ["Schedule it", "orch-sched", 0, 1, "<code>schedule.py</code> posts it at 9 a.m. the Tuesday before the event. A fixed rule does the job, so no agent."], ["Everything is traced", "guard-trace", 0, 3, "Callbacks saved every model call, tool call and review round to the trace, and <code>adk web</code> shows it in its Trace view."]]}, {"id": "loop", "name": "A runaway loop", "lede": "A saved trace from Week 9, before the team had a repeat-call guard, then the same event with the guard on.", "steps": [["Same trigger, Week 9 code", "run-orch", 0, 1, "The same kind of run, on the team’s Week 9 code, before it had a guard."], ["The same call, again and again", "orch-tools", 0, 2, "The Researcher called the same MCP tool with the same arguments, got the same answer, and called it again.", 1], ["Fourteen identical spans", "guard-trace", 0, 3, "The saved trace shows it plainly: fourteen spans with the same name and the same input. Time and tokens spent, no progress."], ["Add a repeat-call guard", "orch-guard", 0, 3, "A callback now spots a repeated identical call and refuses it, instead of running it again."], ["Hand off instead of looping", "guard-human", 0, 3, "When the guard trips, the run stops and hands off to a person, with the trace attached."], ["Same event, guard on", "guard-trace", 0, 3, "The new trace stops early with a hand-off, instead of fourteen spans of the same call."]]}, {"id": "eval", "name": "Evaluate the team", "lede": "Eighteen agent-on-agent scenarios: is a team of agents worth its cost over a single agent?", "steps": [["Run 18 scenarios", "eval-review", 0, 4, "A simulated coordinator submits 18 event briefs to the team, and a judge grades each result."], ["The real team does the work", "writer-review", 0, 4, "Each scenario runs the real Writer and Reviewer, with the same review loop and cap as a live run."], ["Guards on, as in production", "orch-guard", 0, 3, "The team runs with its callbacks on, the way it runs for real."], ["Every scenario is traced", "guard-trace", 0, 3, "Each failure has a trace to open. Both failures were events held in two rooms."], ["The comparison", "eval-review", 1, 4, "Team plus guards: 16 of 18 succeed. A single agent: 11 of 18. The team costs almost three times as much, and the judge was hand-checked on six transcripts."]]}];
+
+  function el(tag,attrs,parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+  Object.keys(E).forEach(function(id){ var g=el('g',{'class':'ed',id:'e-'+id},$('edges')); el('path',{d:E[id][0]},g); });
+  Object.keys(N).forEach(function(id){
+    var n=N[id], g=el('g',{'class':'nd a'+n[4],id:'n-'+id},$('nodes'));
+    el('rect',{x:n[0],y:n[1],width:W,height:H,rx:10},g);
+    var t=el('text',{x:n[0]+14,y:n[1]+24},g); t.textContent=n[2];
+    var s=el('text',{x:n[0]+14,y:n[1]+44,'class':'sub'},g); s.textContent=n[3];
+    if(n[4]){ var c=el('text',{x:n[0]+W-12,y:n[1]+18,'text-anchor':'end','class':'chip'},g); c.textContent='AIC '+n[4]; }
+  });
+
+  var f=0, i=0;
+  var key='ai420-sysmap';
+  function save(){ try{ sessionStorage.setItem(key,f+':'+i); }catch(e){} }
+  try{ var s=(sessionStorage.getItem(key)||'').split(':'); if(s.length===2 && FLOWS[+s[0]] && FLOWS[+s[0]].steps[+s[1]]){ f=+s[0]; i=+s[1]; } }catch(e){}
+  var hf=FLOWS.map(function(x){return x.id;}).indexOf(location.hash.slice(1)); if(hf>=0){ f=hf; i=0; }
+
+  /* request buttons are made once and only their state changes, so a clicked button keeps focus */
+  $('flows').innerHTML=FLOWS.map(function(x,k){ return '<button type="button" data-f="'+k+'" aria-keyshortcuts="'+(k+1)+'">'+x.name+'</button>'; }).join('');
+  [].slice.call($('flows').children).forEach(function(b){ b.addEventListener('click',function(){ pickFlow(+b.dataset.f); }); });
+  function flowsHtml(){ [].slice.call($('flows').children).forEach(function(b,k){ b.setAttribute('aria-pressed',String(k===f)); }); }
+  function build(){
+    var F=FLOWS[f]; flowsHtml();
+    $('flowTitle').textContent=F.name; $('flowLede').textContent=F.lede;
+    $('steps').innerHTML=F.steps.map(function(s,k){
+      var a=AIC[s[3]];
+      return '<li><button type="button" data-k="'+k+'"><span class="n">'+(k+1)+'.</span><span>'+s[0]+'</span></button>'+
+        '<div class="detail"><p>'+s[4]+'</p><p class="where"><span class="tag hos'+s[3]+'">'+a[0]+'</span> Built in <a data-to="'+a[1]+'">Module '+s[3]+'</a></p></div></li>';
+    }).join('');
+    [].slice.call($('steps').querySelectorAll('a[data-to]')).forEach(function(a){ a.setAttribute('href',a.getAttribute('data-to')); });
+    [].slice.call($('steps').querySelectorAll('li > button')).forEach(function(b){ b.addEventListener('click',function(){ i=+b.dataset.k; draw(); }); });
+  }
+  function draw(){
+    var F=FLOWS[f], st=F.steps[i], used={}, usedN={};
+    F.steps.forEach(function(s){ used[s[1]]=1; usedN[E[s[1]][1]]=1; usedN[E[s[1]][2]]=1; });
+    Object.keys(E).forEach(function(id){ var g=$('e-'+id); g.setAttribute('class','ed'+(used[id]?'':' dim')); });
+    Object.keys(N).forEach(function(id){ $('n-'+id).setAttribute('class','nd a'+N[id][4]+(usedN[id]?'':' dim')); });
+    var e=E[st[1]], g=$('e-'+st[1]);
+    g.setAttribute('class','ed on c'+st[3]+(st[2]?' rev':'')+(st[5]?' bad':''));
+    [].slice.call(document.querySelectorAll('#edges path')).forEach(function(p){ p.removeAttribute('marker-end'); p.removeAttribute('marker-start'); });
+    g.firstChild.setAttribute(st[2]?'marker-start':'marker-end','url(#'+(st[5]?'mb':'m'+st[3])+')');
+    [e[1],e[2]].forEach(function(n){ var ng=$('n-'+n); ng.setAttribute('class',ng.getAttribute('class')+' on'); });
+    if(st[5]){ var tgt=$('n-'+e[2]); tgt.setAttribute('class',tgt.getAttribute('class')+' bad'); }
+    $('badges').innerHTML='';
+    var b=el('g',{'class':'badge'},$('badges')); el('circle',{cx:e[3],cy:e[4],r:12},b); var t=el('text',{x:e[3],y:e[4]+4,'text-anchor':'middle'},b); t.textContent=i+1;
+    [].slice.call($('steps').children).forEach(function(li,k){ li.className=k===i?'cur':''; var bt=li.querySelector('button'); if(k===i) bt.setAttribute('aria-current','step'); else bt.removeAttribute('aria-current'); });
+    $('prev').disabled=i===0;
+    $('next').textContent= i===F.steps.length-1 ? (f<FLOWS.length-1 ? 'Next request ▸' : 'Start over ▸') : 'Next ▸';
+    $('count').textContent='Step '+(i+1)+' of '+F.steps.length;
+    $('live').textContent='Step '+(i+1)+' of '+F.steps.length+', '+AIC[st[3]][0]+': '+st[0]+'. '+st[4].replace(/<[^>]+>/g,'');
+    save();
+  }
+  function pickFlow(k){ if(k===f){ i=0; draw(); return; } f=k; i=0; build(); draw(); }
+  function next(){ var F=FLOWS[f]; if(i<F.steps.length-1){ i++; draw(); } else { f=(f+1)%FLOWS.length; i=0; build(); draw(); } }
+  function prev(){ if(i>0){ i--; draw(); } }
+  $('next').addEventListener('click',next); $('prev').addEventListener('click',prev);
+  $('all').addEventListener('click',function(){ var on=$('wt').classList.toggle('all'); this.setAttribute('aria-pressed',String(on)); this.textContent= on ? 'Show only the current step' : 'Show every step’s details'; });
+  [].slice.call(document.querySelectorAll('a[href="#keys"]')).forEach(function(a){ a.addEventListener('click',function(){ $('keys').open=true; }); });
+  /* keyboard shortcuts: only while focus is inside this card, so they never fire elsewhere on the page (WCAG 2.1.4) */
+  $('map').addEventListener('keydown',function(e){
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+    var t=e.target, inScroller=t.classList.contains('map-scroll');
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
+    var k=e.key, F=FLOWS[f], done=true;
+    if((k==='ArrowRight' && !inScroller) || k==='n' || k==='N' || k==='j' || k==='J') next();
+    else if((k==='ArrowLeft' && !inScroller) || k==='p' || k==='P' || k==='k' || k==='K') prev();
+    else if(k==='Home' && !inScroller){ i=0; draw(); }
+    else if(k==='End' && !inScroller){ i=F.steps.length-1; draw(); }
+    else if(/^[1-9]$/.test(k) && FLOWS[+k-1]) pickFlow(+k-1);
+    else if(k==='d' || k==='D') $('all').click();
+    else if(k==='?' || (k==='/' && e.shiftKey)){ var g=$('keys'); g.open=!g.open; }
+    else done=false;
+    if(!done) return;
+    e.preventDefault();
+    /* a new request rebuilds the list; keep focus inside the card so the next key still works */
+    if(!$('map').contains(document.activeElement)){ var b=$('flows').querySelector('[aria-pressed="true"]'); if(b) b.focus(); }
+  });
+  build(); draw();
+})();
+</script>
+</body>
+</html>
