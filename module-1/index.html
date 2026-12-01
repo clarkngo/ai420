@@ -29,7 +29,7 @@
 <main id="main">
 
 <nav class="secnav no-print" aria-label="Lesson sections">
-  <div class="secnav-inner"><a href="#overview">Overview</a><span class="sep">Week 1</span><a href="#preview">Preview</a><a href="#lecture">Lecture</a><a href="#debate">Concept Debate A</a><a href="#create">AIC 1 · Create</a><a href="#evaluate">AIC 1 · Evaluate</a><a href="#check-theory">Knowledge Check (theory)</a><span class="sep">Week 2</span><a href="#debate-b">Concept Debate B</a><a href="#analyze">AIC 1 · Analyze</a><a href="#refine">AIC 1 · Understand &amp; Refine</a><a href="#challenge">Part B challenge</a><a href="#postmortem">Post Mortem</a><a href="#check">Knowledge Check (skill)</a><a href="#project">Term Project</a></div>
+  <div class="secnav-inner"><a href="#overview">Overview</a><a class="sep" href="#week-1">Week 1</a><a href="#preview">Preview</a><a href="#lecture">Lecture</a><a href="#debate">Concept Debate A</a><a href="#create">AIC 1 · Create</a><a href="#evaluate">AIC 1 · Evaluate</a><a href="#check-theory">Knowledge Check (theory)</a><a class="sep" href="#week-2">Week 2</a><a href="#debate-b">Concept Debate B</a><a href="#analyze">AIC 1 · Analyze</a><a href="#refine">AIC 1 · Understand &amp; Refine</a><a href="#challenge">Part B challenge</a><a href="#postmortem">Post Mortem</a><a href="#check">Knowledge Check (skill)</a><a href="#project">Term Project</a></div>
 </nav>
 
 <p class="small muted" style="margin-top:18px">Everything in this AIC runs on your own computer in Antigravity (or in GitHub Codespaces) on free tiers, with no credit card. Which accounts you need, and when: <a href="../start-here/accounts.html">Account &amp; Service Setup Guide</a>.</p>
@@ -391,7 +391,7 @@ common.py or compare.py. Don't create a new project or folder.</code></pre>
 
 <div class="week-panel" id="week-2" data-week="2">
 <div class="part-banner"><b>Week 2 · Part B: Apply</b><span>Concept Debate B → AIC 1: Analyze → Understand &amp; Refine → Challenge → Post Mortem → Knowledge Check (skill)</span></div>
-<div class="due-card"><h3>Week 2: what's due</h3><label><input type="checkbox" data-k="l1-w1-cdb"><span><a href="#debate-b">Concept Debate B: Stage 1 · Stage 2 · Stage 3</a></span><span class="when">Tue · Thu · Sat</span></label><label><input type="checkbox" data-k="l1-w1-0"><span><a href="#analyze">AIC 1 · Analyze: your walkthrough of one mechanism</a></span><span class="when">Mon–Tue</span></label><label><input type="checkbox" data-k="l1-w1-1"><span><a href="#refine">AIC 1 · Understand &amp; Refine: plan-and-execute in ADK, by hand (no AI)</a></span><span class="when">Wed–Thu</span></label><label><input type="checkbox" data-k="l1-w1-2"><span><a href="#challenge">AIC 1 · Part B challenge, in your repo\'s <code>challenge/</code> folder</a></span><span class="when">Fri–Sun</span></label><label><input type="checkbox" data-k="l1-w1-pm"><span><a href="#postmortem">AIC 1 · Post Mortem: three short answers in <code>NOTES.md</code> (no AI)</a></span><span class="when">Sun</span></label><label><input type="checkbox" data-k="l1-w1-3"><span><a href="#check">Knowledge Check (skill) quiz, in Brightspace</a></span><span class="when">any time</span></label><label><input type="checkbox" data-k="l1-w1-4"><span><a href="#project">Term Project: decide solo or group (Phase 1 is due end of Week 3)</a></span><span class="when">this week</span></label><label><input type="checkbox" data-k="l1-w1-5"><span><a href="#refine">AIC 1: push your final work to your repo (it is your submission)</a></span><span class="when">end of week</span></label><p class="muted">Suggested days for an online term; your Brightspace dates win. Ticks stay in this browser.</p></div>
+<div class="due-card"><h3>Week 2: what's due</h3><label><input type="checkbox" data-k="l1-w1-cdb"><span><a href="#debate-b">Concept Debate B: Stage 1 · Stage 2 · Stage 3</a></span><span class="when">Tue · Thu · Sat</span></label><label><input type="checkbox" data-k="l1-w1-0"><span><a href="#analyze">AIC 1 · Analyze: your walkthrough of one mechanism</a></span><span class="when">Mon–Tue</span></label><label><input type="checkbox" data-k="l1-w1-1"><span><a href="#refine">AIC 1 · Understand &amp; Refine: plan-and-execute in ADK, by hand (no AI)</a></span><span class="when">Wed–Thu</span></label><label><input type="checkbox" data-k="l1-w1-2"><span><a href="#challenge">AIC 1 · Part B challenge, in your repo's <code>challenge/</code> folder</a></span><span class="when">Fri–Sun</span></label><label><input type="checkbox" data-k="l1-w1-pm"><span><a href="#postmortem">AIC 1 · Post Mortem: three short answers in <code>NOTES.md</code> (no AI)</a></span><span class="when">Sun</span></label><label><input type="checkbox" data-k="l1-w1-3"><span><a href="#check">Knowledge Check (skill) quiz, in Brightspace</a></span><span class="when">any time</span></label><label><input type="checkbox" data-k="l1-w1-4"><span><a href="#project">Term Project: decide solo or group (Phase 1 is due end of Week 3)</a></span><span class="when">this week</span></label><label><input type="checkbox" data-k="l1-w1-5"><span><a href="#refine">AIC 1: push your final work to your repo (it is your submission)</a></span><span class="when">end of week</span></label><p class="muted">Suggested days for an online term; your Brightspace dates win. Ticks stay in this browser.</p></div>
 
 <section class="module card" id="debate-b">
   <div class="module-head"><div class="module-icon">⚖️</div><div><h2>Concept Debate B</h2><div class="module-meta"><span class="tag">CD02 · Discussion board · 3 stages</span><span class="tag">AI: think, don't write</span></div></div></div>
@@ -561,7 +561,7 @@ function K(k){ return 'ai420-l'+L.hos+'-'+k; }
 
 /* section nav highlight */
 (function(){
-  var links=[].slice.call(document.querySelectorAll('.secnav a'));
+  var links=[].slice.call(document.querySelectorAll('.secnav a:not(.sep)'));
   var map={}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
   if(!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(l){l.classList.remove('active');}); var a=map[e.target.id]; if(a){ a.classList.add('active'); var c=a.parentElement, ar=a.getBoundingClientRect(), cr=c.getBoundingClientRect(); c.scrollLeft += (ar.left+ar.width/2)-(cr.left+cr.width/2); } } }); },{rootMargin:'-45% 0px -50% 0px'});
@@ -703,12 +703,19 @@ function K(k){ return 'ai420-l'+L.hos+'-'+k; }
   var panels=[].slice.call(document.querySelectorAll('.week-panel')); if(!panels.length) return;
   var tabs=[].slice.call(document.querySelectorAll('.week-tabs [data-week]')), all=document.querySelector('.week-tabs .show-all');
   var key='ai420-tab-'+location.pathname;
-  function save(v){ try{ localStorage.setItem(key,v); }catch(e){} }
-  function load(){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+  /* the tab choice lasts for this browser tab only, so a new visit starts on the first week */
+  function save(v){ try{ sessionStorage.setItem(key,v); }catch(e){} }
+  function load(){ try{ return sessionStorage.getItem(key); }catch(e){ return null; } }
+  try{ localStorage.removeItem(key); }catch(e){}
+  var seps=[].slice.call(document.querySelectorAll('.secnav .sep'));
+  if(all){ var hint=document.createElement('span'); hint.className='tab-hint'; hint.textContent='Searching the page? Show both weeks first (Ctrl/Cmd+F does it for you).'; all.parentNode.appendChild(hint); }
   function show(w){
     panels.forEach(function(p){ p.hidden = !(w==='all' || p.getAttribute('data-week')===w); });
     tabs.forEach(function(t){ t.setAttribute('aria-pressed', String(t.getAttribute('data-week')===w)); });
     if(all) all.textContent = w==='all' ? 'Show one week at a time' : 'Show both weeks';
+    /* mark the open week's label in the sticky section menu */
+    seps.forEach(function(s,i){ var on = w!=='all' && panels[i] && !panels[i].hidden; s.classList.toggle('on', on); if(on) s.setAttribute('aria-current','true'); else s.removeAttribute('aria-current');
+      var bar=s.parentNode; if(on && bar.scrollWidth>bar.clientWidth) bar.scrollLeft += s.getBoundingClientRect().left - bar.getBoundingClientRect().left - 8; });
   }
   function weekOf(id){ var el=id && document.getElementById(id); var p=el && el.closest('.week-panel'); return p ? p.getAttribute('data-week') : null; }
   document.body.classList.add('tabs-on');
@@ -723,6 +730,8 @@ function K(k){ return 'ai420-l'+L.hos+'-'+k; }
     var cur=panels.filter(function(p){return !p.hidden;}).map(function(p){return p.getAttribute('data-week');});
     if(cur.indexOf(w)===-1){ show(w); save(w); }
   }, true);
+  /* browser find can't see a hidden week, so Ctrl/Cmd+F shows both before the find bar opens */
+  document.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey) && !e.altKey && (e.key==='f'||e.key==='F') && panels.some(function(p){return p.hidden;})){ show('all'); save('all'); } });
   window.addEventListener('hashchange',function(){ var w=weekOf(location.hash.slice(1)); if(w && document.querySelector('.week-panel[data-week="'+w+'"]').hidden){ show(w); var el=document.getElementById(location.hash.slice(1)); if(el) el.scrollIntoView(); } });
   [].slice.call(document.querySelectorAll('.due-card input[data-k]')).forEach(function(cb){
     var k='ai420-due-'+cb.getAttribute('data-k'); try{ cb.checked = localStorage.getItem(k)==='1'; }catch(e){}

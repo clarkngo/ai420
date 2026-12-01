@@ -130,7 +130,11 @@ footer.foot { border-top:1px solid var(--border); text-align:center; font-size:.
 .secnav a { flex:none; font-size:.76rem; font-weight:600; text-decoration:none; color:var(--muted); padding:4px 10px; border-radius:16px; border:1px solid transparent; white-space:nowrap; }
 .secnav a:hover, .secnav a.active { color:var(--accent2); background:var(--accent-light); border-color:var(--accent); }
 .secnav .sep { flex:none; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:5px 4px 0 10px; }
-section.module { scroll-margin-top:calc(var(--header-h,62px) + 56px); }
+.secnav a.sep { text-decoration:none; border:1px solid transparent; border-radius:16px; padding:4px 10px; cursor:pointer; }
+.secnav a.sep:hover { color:var(--accent2); background:var(--accent-light); border-color:var(--accent); }
+.secnav .sep.on { color:var(--accent2); }
+.secnav .sep.on::before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-right:5px; vertical-align:1px; }
+section.module, .week-panel { scroll-margin-top:calc(var(--header-h,62px) + 56px); }
 /* Focus not obscured (WCAG 2.4.11): keep a tabbed-to control clear of the sticky header and section nav. */
 a, button, input, select, textarea, summary, [tabindex] { scroll-margin-top:calc(var(--header-h,62px) + 56px); scroll-margin-bottom:16px; }
 .secnav a { scroll-margin:0; }  /* the nav is itself sticky; a margin here would scroll the page */
@@ -213,6 +217,7 @@ dl.gloss dt { font-weight:700; } dl.gloss dd { margin:0 0 8px; color:var(--muted
 .week-tabs button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
 .week-tabs .show-all { margin-left:auto; font-size:.78rem; font-weight:600; background:none; border:none; color:var(--accent2); text-decoration:underline; padding:4px; }
 .tabs-on .week-panel[hidden] { display:none; }
+.week-tabs .tab-hint { flex-basis:100%; font-size:.74rem; color:var(--muted); text-align:right; }
 .due-card { border:1px solid var(--border); border-left:5px solid var(--accent); background:var(--surface); border-radius:var(--radius-sm); padding:12px 16px; margin:0 0 16px; }
 .due-card h3 { margin:0 0 6px; font-size:1rem; }
 .due-card label { display:flex; gap:10px; align-items:flex-start; padding:5px 0; font-size:.9rem; border-top:1px dashed var(--border); }
@@ -267,11 +272,12 @@ body.guide table { color:var(--text); }
   html { font-size:18.8px; }
   header.top { position:static; }
   .secnav { top:0 !important; }
-  section.module { scroll-margin-top:64px; }
+  section.module, .week-panel { scroll-margin-top:64px; }
   a, button, input, select, textarea, summary, [tabindex] { scroll-margin-top:64px; }
   .week-tabs button[data-week] { flex:1 1 0; padding:9px 10px; }
   .week-tabs .tab-sub { display:none; }
   .week-tabs .show-all { flex-basis:100%; text-align:right; margin-left:0; }
+  .week-tabs .tab-hint { text-align:left; }
   .due-card label { flex-wrap:wrap; }
   .due-card label > span:not(.when) { flex:1 1 0; min-width:0; }
   .due-card .when { width:100%; margin-left:26px; padding-left:0; }
