@@ -59,13 +59,13 @@
   <div class="secnav-inner">
     <a href="#overview">Overview</a>
     <a href="#weekly">Weekly debates &amp; checks</a>
-    <span class="sep">Week 9</span>
+    <a class="sep" href="#map">Week 9</a>
     <a href="#map">Process map</a>
     <a href="#backlog">Backlog &amp; Sprint 1</a>
     <a href="#roles">Roles &amp; tools</a>
     <a href="#build">Build</a>
     <a href="#standups">Standups</a>
-    <span class="sep">Week 10</span>
+    <a class="sep" href="#bar">Week 10</a>
     <a href="#bar">Minimum bar</a>
     <a href="#freeze">Freeze &amp; rehearse</a>
     <a href="#demo">Demo plan</a>
@@ -314,7 +314,7 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 
 /* section nav highlight */
 (function(){
-  var links=[].slice.call(document.querySelectorAll('.secnav a')); var map={};
+  var links=[].slice.call(document.querySelectorAll('.secnav a:not(.sep)')); var map={};
   links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
   if(!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(l){l.classList.remove('active');}); var a=map[e.target.id]; if(a){ a.classList.add('active'); var c=a.parentElement, ar=a.getBoundingClientRect(), cr=c.getBoundingClientRect(); c.scrollLeft += (ar.left+ar.width/2)-(cr.left+cr.width/2); } } }); },{rootMargin:'-45% 0px -50% 0px'});
