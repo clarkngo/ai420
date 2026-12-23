@@ -83,7 +83,7 @@
 
 <section class="module card" id="preview">
   <div class="module-head"><div class="module-icon">🗺️</div><div><h2>Preview the build</h2><div class="module-meta"><span class="tag">Before the lecture</span><span class="tag">about 15 min · ungraded</span><span class="tag blue">Guided simulator tour</span></div></div></div>
-  <p>Before the lecture, practise the skill this AIC is about: reading what an agent did from its trace alone. The Trace Detective Simulator is a browser model of Harbor Supply Co.'s support agent: no account, no API key and no code. A guided tour sets it up for you one trace at a time.</p>
+  <p>Before the lecture, practice the skill this AIC is about: reading what an agent did from its trace alone. The Trace Detective Simulator is a browser model of Harbor Supply Co.'s support agent: no account, no API key and no code. A guided tour sets it up for you one trace at a time.</p>
   <h3>What you'll build in AIC 3</h3>
   <p>Tracing for the support agent, a failure log written from the traces, and the fixes and guards that make the agent recover on its own.</p>
   <div class="table-wrap" tabindex="0"><table>
@@ -259,7 +259,7 @@ def repeat_call_guard(tool, args, tool_context):               # before_tool_cal
   and prints it, in the format shown in Lecture Part 1.
 - Recording turns on only when TRACE=1 is set; without it the agent
   runs exactly as before. The callbacks only record: they return None.
-- Don&#x27;t open or change tools.py, or agent.py&#x27;s behaviour. Keep the
+- Don&#x27;t open or change tools.py, or agent.py&#x27;s behavior. Keep the
   model &quot;gemini-3.8-flash&quot;.</code></pre>
   <p class="small"><b>Gotchas to watch for:</b> (1) A recorder callback that returns a value instead of <code>None</code> changes the run. Compare one scenario with and without <code>TRACE=1</code>. (2) Token counts come from the model response's usage metadata, so they belong in the <em>after</em>-model callback. (3) In a Codespace, add <code>--allow_origins "*"</code> to <code>adk web</code>. (4) A <code>502 Bad Gateway</code> means a retired model name; set it back to <code>gemini-3.8-flash</code>.</p>
   <p class="small">Full step-by-step instructions, troubleshooting, and the exact submission list are in the <a href="hos-guide.html">AIC 3 hands-on guide</a>. Unsure what a starter file does? <a href="../reference/starter-code-walkthrough.html#hos3">Starter code walkthrough →</a></p>
