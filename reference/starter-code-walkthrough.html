@@ -250,6 +250,12 @@ GOOGLE_GENAI_USE_VERTEXAI=FALSE</pre><p>A template, safe to commit. Copy it to <
                 </div>
             </details>
             <details class="file-block">
+                <summary>evals/README.md + team_agent/ <span class="role">— what <code>adk eval</code> and the tests expect</span></summary>
+                <div class="file-body">
+                    <p>The field names, ADK's defaults to change, where results are saved, and the function names <code>pytest</code> looks for. <code>team_agent/</code> has only an <code>__init__.py</code>, which lets <code>adk eval</code> find <code>single_agent/</code>; keep it.</p>
+                </div>
+            </details>
+            <details class="file-block">
                 <summary>evals/pricing.json <span class="role">— the price sheet</span></summary>
                 <div class="file-body">
                     <p>Example prices per million tokens. Look up the current list price and replace them before you report cost per task. You pay nothing on the free tier; this is the "shadow cost" of the same run on the paid tier.</p>

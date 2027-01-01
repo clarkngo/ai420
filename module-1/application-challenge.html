@@ -91,7 +91,7 @@
         <div class="table-scroll">
         <div class="table-wrap" tabindex="0"><table class="mini">
             <tr><th>Part</th><th>Must do</th><th>Must not do</th></tr>
-            <tr><td><code>root_agent</code> in <code>planner/agent.py</code></td><td>An ADK <code>Agent</code> with the four tools, and an instruction that quotes prices and sailings only from tool results and totals with <code>add_up</code>.</td><td>Give it tools it doesn't need, or let it invent a price.</td></tr><tr><td><code>run(request, max_llm_calls=6, model=None)</code> in <code>planner/run.py</code></td><td>Run <code>root_agent</code> with ADK's <code>InMemoryRunner</code> and <code>RunConfig(max_llm_calls=...)</code>. Return a dict with <code>answer</code>, <code>status</code> (<code>"done"</code>, <code>"out_of_steps"</code> or <code>"error"</code>), <code>model_calls</code>, <code>tool_calls</code> and <code>log</code>.</td><td>Raise. Every outcome is a dict, including ADK's budget error.</td></tr><tr><td>The log</td><td>Build <code>log</code> from the run's events: every tool call with its name, arguments and result, in order.</td><td>Log what you expected to happen instead of what the events show.</td></tr><tr><td>Tool errors</td><td>A tool's <code>{"error": ...}</code> reaches the model as a function response, and the run keeps going.</td><td>Stop the run on the first tool error, or hide the error from the model.</td></tr><tr><td>Step budget</td><td>When ADK stops the run at <code>max_llm_calls</code>, return <code>status="out_of_steps"</code> with your out-of-steps answer.</td><td>Retry with a bigger budget "to wrap up".</td></tr>
+            <tr><td><code>root_agent</code> in <code>planner/agent.py</code></td><td>An ADK <code>Agent</code> with the four tools, and an instruction that gives today's date from <code>today()</code>, quotes prices and sailings only from tool results, and totals with <code>add_up</code>.</td><td>Give it tools it doesn't need, or let it invent a price.</td></tr><tr><td><code>run(request, max_llm_calls=6, model=None)</code> in <code>planner/run.py</code></td><td>Run <code>root_agent</code> with ADK's <code>InMemoryRunner</code> and <code>RunConfig(max_llm_calls=...)</code>. Return a dict with <code>answer</code>, <code>status</code> (<code>"done"</code>, <code>"out_of_steps"</code> or <code>"error"</code>), <code>model_calls</code>, <code>tool_calls</code> and <code>log</code>.</td><td>Raise. Every outcome is a dict, including ADK's budget error.</td></tr><tr><td>The log</td><td>Build <code>log</code> from the run's events: every tool call with its name, arguments and result, in order.</td><td>Log what you expected to happen instead of what the events show.</td></tr><tr><td>Tool errors</td><td>A tool's <code>{"error": ...}</code> reaches the model as a function response, and the run keeps going.</td><td>Stop the run on the first tool error, or hide the error from the model.</td></tr><tr><td>Step budget</td><td>When ADK stops the run at <code>max_llm_calls</code>, return <code>status="out_of_steps"</code> with your out-of-steps answer.</td><td>Retry with a bigger budget "to wrap up".</td></tr>
         </table></div>
         </div>
         <div class="decision-box">
@@ -132,8 +132,8 @@
         <div class="stage-block">
             <h3><span class="stage-num">4</span>Run the planner</h3>
             <p>Put your free Gemini key in <code>.env</code> (copied from <code>.env.example</code>), then run one request with the full budget and one with a budget of 2. The planner prints every tool call from the events, so the transcript shows what actually ran. You can also watch a run in <code>adk web</code>.</p>
-<pre tabindex="0">python -m planner &quot;3 days in Victoria, B.C., under $900, with one rainy-day option&quot;
-python -m planner --max-llm-calls 2 &quot;3 days in Victoria, B.C., under $900&quot;</pre>
+<pre tabindex="0">python -m planner '3 days in Victoria, B.C., under $900, with one rainy-day option'
+python -m planner --max-llm-calls 2 '3 days in Victoria, B.C., under $900'</pre>
             <p>Copy both runs, tool lines included, into <code>TRANSCRIPT.md</code>. If the planner does something you didn't expect, keep it in and say so in your memo.</p>
         </div>
         <div class="stage-block">
@@ -177,6 +177,7 @@ python -m planner --max-llm-calls 2 &quot;3 days in Victoria, B.C., under $900&q
                 <li><strong>The live run never calls a tool.</strong> Check the tool docstrings and the instruction: the model only calls a tool when it can tell what the tool is for.</li>
                 <li><strong>The log is empty.</strong> Collect events from the runner as they arrive; function calls and responses are in each event's content parts.</li>
                 <li><strong>A date test fails by one day.</strong> Somewhere you used <code>date.today()</code>. Use <code>planner.tools.today()</code>.</li>
+                <li><strong>The planner reads "under 00" instead of "under $900".</strong> Inside double quotes the terminal treats <code>$900</code> as a variable. Keep the single quotes.</li>
                 <li><strong>502, 404 or "model not found" when you run the agent.</strong> The model is set to <code>gemini-3.8-flash</code>. If your assistant changed it, change it back. See the <a href="hos-guide.html">AIC 1 build guide's</a> Common snags.</li>
             </ul>
         </div>

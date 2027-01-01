@@ -171,7 +171,7 @@ a ticket. It does NOT claim the refund was issued.</code></pre>
   <div class="lecture-part">
     <h3>Part 3 — Three numbers: success, cost, latency <small>≈ 20 min</small></h3>
     <p><b>Success rate</b> = scenarios the judge passed ÷ scenarios run. <b>Cost per task</b> = (input tokens × input price + output tokens × output price) ÷ scenarios, computed at list price even on the free tier: the "shadow cost" of a paid deployment. <b>Latency</b> per agent reply, reported as <b>p50</b> (typical) and <b>p95</b> (the slow case users remember).</p>
-    <p>ADK's efficiency criteria report each run's tokens, model calls and time; your <code>report.py</code> turns them into the three numbers. Those numbers cover the agent. The simulated user and the judge cost extra: that's the cost of testing, not of the agent, so don't mix them in.</p>
+    <p>ADK measures each run's tokens, model calls and time by itself, with no criterion to add; your <code>report.py</code> turns them into the three numbers. Those numbers cover the agent. The simulated user and the judge cost extra: that's the cost of testing, not of the agent, so don't mix them in.</p>
     <div class="callout">
       <span class="label">Mind the free tier</span>
       <p>A full run is roughly 10–15 model calls per scenario, so 12 scenarios on both systems is a few hundred calls. Start with 2–3 scenarios until it works (<code>adk eval</code> can run only the cases you name), and consider a smaller model for the simulated user and the judge.</p>
@@ -264,15 +264,16 @@ a ticket. It does NOT claim the refund was issued.</code></pre>
 2. evals/support.evalset.json: the 12 scenarios in scenarios.json as
    conversation scenarios for ADK&#x27;s simulated user.
 3. evals/test_config.json for adk eval: a rubric-based judge
-   criterion with each scenario&#x27;s success rule, plus the
-   efficiency criteria (tokens, model calls, time).
+   criterion (each scenario&#x27;s success rule goes in its eval case),
+   and the judge&#x27;s and simulated user&#x27;s models. ADK measures
+   tokens, model calls and time by itself.
 4. evals/report.py: reads the adk eval results for single_agent and
    team_agent, writes evals/results/&lt;system&gt;.json (one row per
    scenario: conversation, verdict, reason, tokens, seconds), and
    prints success rate, cost per task (prices from
    evals/pricing.json), p50 and p95 latency, side by side.
 Keep the model &quot;gemini-3.8-flash&quot; for the agents.</code></pre>
-  <p class="small"><b>Gotchas to watch for:</b> (1) <code>429 RESOURCE_EXHAUSTED</code> means you hit the free tier's rate limit: run 2–3 named cases, wait a minute, and try again. (2) A conversation that never ends means the plan never says when the customer is done; say so, and set a turn limit. (3) A criterion that errors or scores nothing under a simulated user is one that needs a fixed script; switch to a rubric-based one. (4) In a Codespace, add <code>--allow_origins "*"</code> to <code>adk web</code>. (5) A <code>502 Bad Gateway</code> means a retired model name; set it back to <code>gemini-3.8-flash</code>.</p>
+  <p class="small"><b>Gotchas to watch for:</b> (1) <code>429 RESOURCE_EXHAUSTED</code> means you hit the free tier's rate limit: run 2–3 named cases, wait a minute, and try again. ADK saves a scenario that crashed as failed, with an empty conversation; that one wasn't tested. (2) A conversation that never ends means the plan never says when the customer is done; say so, and set a turn limit. (3) A criterion that errors or scores nothing under a simulated user is one that needs a fixed script; switch to a rubric-based one. (4) In a Codespace, add <code>--allow_origins "*"</code> to <code>adk web</code>. (5) A <code>502 Bad Gateway</code> means a retired model name; set it back to <code>gemini-3.8-flash</code>, in <code>evals/test_config.json</code> too, for the judge and the simulated user. <code>evals/README.md</code> has the field names.</p>
   <p class="small">Full step-by-step instructions, troubleshooting, and the exact submission list are in the <a href="hos-guide.html">AIC 4 hands-on guide</a>. Unsure what a starter file does? <a href="../reference/starter-code-walkthrough.html#hos4">Starter code walkthrough →</a></p>
   <p class="small"><b>Graded under Build: Create (12 of the 100 AIC points):</b> paste the prompts you gave Antigravity and a two-line summary of its plan under <b>Create</b> in <code>NOTES.md</code>, add a screenshot of a team run in <code>adk web</code> showing a transfer to a specialist to <code>screenshots/</code>, then commit and push to your Module 4 repo.</p>
 </section>
