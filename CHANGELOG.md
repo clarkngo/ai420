@@ -17,6 +17,10 @@ Changes to the AI 420 student site that affect what students do, submit, or how 
 - **Term Project** is 40% of the grade: 200 points of team deliverables plus a 200-point individual Term Project interview in Week 9 or 10.
 
 **Other changes:**
+- AIC 4: ADK measures tokens, model calls and time by itself, so they are no longer listed as criteria; the guide says which defaults to change (a retired model, five judge calls) and that a scenario that crashed is saved as failed (Dec 30).
+- AIC 3: the Create prompt says what `run_scenarios.py` expects from the trace recorder, and the challenge says which loops the repeat guard can stop (Dec 30).
+- AIC 2: the challenge guide says how your tools learn which tenant is logged in (`lakeview.current_tenant()`), and that MCP itself refuses a value outside an enum (Dec 30).
+- AIC 1 Part B: the planner commands use single quotes (in double quotes the terminal turned `$900` into `00`), and the spec now says the agent's instruction gives today's date (Dec 30).
 - Concept Debates are explicitly on the Brightspace discussion board, and each Term Project phase is submitted in Brightspace (Dec 1).
 - Lessons: the Week 1 / Week 2 tabs are searchable, the menu shows which week is open, and the Week N labels are links (Dec 1).
 - New Term Project System map (`module-5/system-map.html`): the example project drawn as one system, with runs to step through and keyboard shortcuts (Dec 1).

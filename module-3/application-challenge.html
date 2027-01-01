@@ -175,8 +175,8 @@
   <div class="module-head"><div class="module-icon">🧯</div><div><h2>Common snags</h2></div></div>
         <div class="snag-box">
             <ul>
-                <li><strong><code>test_repeat_guard_normalises_args</code> fails.</strong> You compared arguments as-is. Compare them after turning every value into a string.</li>
-                <li><strong><code>test_short_cycle_is_stopped</code> fails.</strong> The repeat guard can't catch A → B → A → B; only the step budget can. Check the budget counts model calls, not tool calls.</li>
+                <li><strong><code>test_repeat_guard_normalizes_args</code> fails.</strong> You compared arguments as-is. Compare them after turning every value into a string.</li>
+                <li><strong><code>test_short_cycle_is_stopped</code> fails.</strong> The repeat guard stops a cycle only when the arguments come back the same. If they change a little each time, only the step budget stops it. Check that the budget counts model calls, not tool calls.</li>
                 <li><strong>You want to see what a test run did.</strong> Copy your AIC 3 <code>tracing.py</code> in and run the live agent with <code>TRACE=1</code>, or open it in <code>adk web</code> and use the Trace view.</li>
                 <li><strong>502, 404 or "model not found" when you run the agent.</strong> The model is set to <code>gemini-3.8-flash</code>. If Antigravity changed it, change it back. See the <a href="hos-guide.html">AIC 3 build guide's</a> Common snags.</li>
             </ul>

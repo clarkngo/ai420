@@ -150,7 +150,7 @@ def query_database(sql: str) -> dict:
     <div class="mistakes">
       <h4>⚠ Common mistakes</h4>
       <ul>
-        <li><b><code>print()</code> in the MCP server.</b> Anything written to stdout corrupts the MCP connection. Use <code>logging</code>, which writes to stderr.</li>
+        <li><b><code>print()</code> in the MCP server.</b> Stdout carries the MCP connection, so a stray print can corrupt it. Current MCP versions catch most of them, but not one that runs before <code>server.run()</code>. Use <code>logging</code>, which writes to stderr.</li>
         <li><b>The 1.x import.</b> On MCP 2.x, <code>FastMCP</code> became <code>MCPServer</code> (<code>from mcp.server.mcpserver import MCPServer</code>). Many tutorials and assistants still write the old one.</li>
         <li><b>Silent truncation.</b> A browser tool that cuts a page without saying so leads to confident answers about text the model never saw.</li>
       </ul>

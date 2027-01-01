@@ -81,7 +81,7 @@
         <div class="scenario">
             <p><strong>Lakeview Property Management</strong> (fictional) runs 140 rental units in Tacoma. Tenants report problems through a chat agent that looks up their unit, opens a work order, and checks a vendor's web page for availability. The agent works, mostly. Its three tools (<code>legacy_tools.py</code>) were written in a hurry, and the maintenance lead wants them rebuilt properly before more tenants use it.</p>
             <p>Two things about the app you should know before you start:</p>
-            <p><ul><li><strong>The app knows which tenant is logged in.</strong> It passes the tenant's ID into every tool call itself. Your schemas must not let the model choose a tenant.</li><li><strong>Vendor pages are saved copies</strong> in <code>vendors/</code>, served by a local test server, so the tests never touch the real web.</li></ul></p>
+            <p><ul><li><strong>The app knows which tenant is logged in.</strong> It starts your server for that tenant, and your tools read the tenant's ID from <code>lakeview.current_tenant()</code>. Your schemas must not let the model choose a tenant.</li><li><strong>Vendor pages are saved copies</strong> in <code>vendors/</code>, served by a local test server, so the tests never touch the real web.</li></ul></p>
         </div>
 </section>
 
@@ -94,11 +94,11 @@
             <tr><td><code>get_unit(unit_id: str)</code></td><td>Return the unit's address, appliances and open work orders, for the logged-in tenant's own unit only.</td><td>A unit ID not in the form <code>B-101</code>; someone else's unit.</td></tr><tr><td><code>open_work_order(category, description, urgency)</code></td><td>Open a work order for the tenant's unit and return its number. <code>category</code> and <code>urgency</code> are enums in the schema.</td><td>An empty description; a category or urgency not in the enum; a duplicate of an open order in the same category.</td></tr><tr><td><code>read_vendor_page(vendor: str)</code></td><td>Return a vendor's page as readable text, at most 4,000 characters, with <code>truncated: true</code> when it cut the text.</td><td>A vendor not on the approved list. The tool takes a vendor name, never a URL.</td></tr><tr><td>The server</td><td>Serve all three with <code>MCPServer</code> (MCP 2.x), each with a docstring that says when to use it.</td><td>Anything that writes to stdout, which breaks MCP's stdio connection.</td></tr>
         </table></div>
         </div>
-        <p>Every error returns <code>{"status": "error", "error": "..."}</code> and changes nothing. That's the AIC 2 rule: errors are data the model can read.</p>
+        <p>Every error returns <code>{"status": "error", "error": "..."}</code> and changes nothing. That's the AIC 2 rule: errors are data the model can read. The one exception is a value outside an enum: MCP turns it away itself, before your code runs.</p>
 
         <div class="decision-box">
             <h4>The open decision: what the agent may remember</h4>
-            <p>The maintenance lead wants the agent to "remember tenants so they don't have to repeat themselves." Tenants mention all sorts of things in chat: a dog, a work schedule, a disability, a door code, a dispute with a neighbour. Which details may go into long-term memory, and which must never be stored?</p>
+            <p>The maintenance lead wants the agent to "remember tenants so they don't have to repeat themselves." Tenants mention all sorts of things in chat: a dog, a work schedule, a disability, a door code, a dispute with a neighbor. Which details may go into long-term memory, and which must never be stored?</p>
             <p style="margin-bottom:0">There's no single right answer, and no provided test for this case. You decide, implement your rule in <code>memory.py</code>'s <code>should_remember()</code>, prove it with your own tests, and defend it in <code>DECISIONS.md</code>.</p>
         </div>
 </section>
@@ -180,7 +180,7 @@ Session 2 (tenant T-2207, after a restart): &quot;Any update on my dishwasher?&q
             <ul>
                 <li><strong><code>No module named 'mcp.server.fastmcp'</code>.</strong> That's the MCP 1.x import. Use <code>from mcp.server.mcpserver import MCPServer</code>.</li>
                 <li><strong>The agent says it has no tools.</strong> The server crashed on startup. Run <code>python mcp_server/server.py</code> on its own to see the error.</li>
-                <li><strong><code>test_model_cannot_choose_the_tenant</code> fails.</strong> A schema lists <code>tenant_id</code>. Remove it from the schema; the app passes it in.</li>
+                <li><strong><code>test_model_cannot_choose_the_tenant</code> fails.</strong> A schema lists <code>tenant_id</code>. Remove it from the schema; use <code>lakeview.current_tenant()</code>.</li>
                 <li><strong>Plain <code>adk web</code> returns 403 Forbidden in a Codespace.</strong> There, add <code>--allow_origins "*"</code>. On your own computer you don't need it.</li>
                 <li><strong>502, 404 or "model not found" when you run the agent.</strong> The model is set to <code>gemini-3.8-flash</code>. If your assistant changed it, change it back. See the <a href="hos-guide.html">AIC 2 build guide's</a> Common snags.</li>
             </ul>
